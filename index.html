@@ -68,7 +68,7 @@ header button{min-height:44px}header span{color:#666}.tl{justify-self:end;displa
 #view{overflow-y:auto;position:relative}
 #q{padding:8px var(--x);min-height:100%;display:flex;align-items:safe center;gap:1.2em;line-height:1.6;letter-spacing:-.015em}
 #q .txt{flex:1;overflow-x:auto;overflow-y:hidden;padding:.1em 0}
-#q p{margin:0 0 .3em}#q .sq{margin-top:.35em;padding-left:1.7em;text-indent:-1.7em}#q .d{text-align:center;margin:.45em 0}
+#q p{margin:0 0 .3em}#q .n{font-weight:700;margin-bottom:.15em}#q .sq{margin-top:.35em;padding-left:1.7em;text-indent:-1.7em}#q .d{text-align:center;margin:.45em 0}
 #q .box{border:1px solid #000;padding:.5em .7em;margin:.5em 0}#q .box p{padding-left:1.3em;text-indent:-1.3em}#q p *{text-indent:0}
 .nb{white-space:nowrap}#a .nb{white-space:normal}.big .nb{white-space:normal}.katex{font-size:1.08em;letter-spacing:0}.katex .base:has(.mfrac){padding:.14em 0}
 .fig{flex:none;width:9.5em}.fig svg{display:block;width:100%;height:auto;overflow:visible}
@@ -216,7 +216,7 @@ const now=()=>S.cur.l[S.cur.i],alive=()=>!!S.cur&&WEEKS.some(x=>x.name===S.cur.w
 const last=()=>S.cur.i>=S.cur.l.length-1&&(S.cur.mode!=='r'||rnd()==='new'&&!fresh(WEEKS[w],S.cur.l).length);
 function draw(){const d=P[now()],f=d.q.find(l=>l[0]==='!')?.slice(1);open=false;
  $('star').setAttribute('aria-pressed',S.star[d.id]>0);$('back').textContent=WEEKS[w].name;$('no').textContent=`${BK[d.ch]} ${no(d.id)}`+(/[ew]/.test(S.cur.mode)?` (${S.cur.i+1}/${S.cur.l.length})`:'');
- $('q').innerHTML=`<div class="txt">${d.q.length?body(d.q):`<p class="d">${d.ch}단원 ${d.id.split('-')[1]}번</p>`}</div>`+(f?`<div class="fig" style="--w:${(DIM[f][0]*.0258).toFixed(2)}"><img width="${DIM[f][0]}" height="${DIM[f][1]}" alt="문제 그림"></div>`:'');if(f)pic(f).then(u=>{if(now()===d.id)$('q').querySelector('.fig img').src=u}).catch(()=>{});$('q').dataset.f=f||'';
+ $('q').innerHTML=`<div class="txt">${d.q.length?`<p class="n">${d.id}</p>`:''}${d.q.length?body(d.q):`<p class="d">${d.ch}단원 ${d.id.split('-')[1]}번</p>`}</div>`+(f?`<div class="fig" style="--w:${(DIM[f][0]*.0258).toFixed(2)}"><img width="${DIM[f][0]}" height="${DIM[f][1]}" alt="문제 그림"></div>`:'');if(f)pic(f).then(u=>{if(now()===d.id)$('q').querySelector('.fig img').src=u}).catch(()=>{});$('q').dataset.f=f||'';
  $('a').innerHTML='';$('sx').innerHTML='';sync();$('view').scrollTop=0;save()}
 const PIC={};const pic=id=>PIC[id]||=openFile(`s/${id}.enc?v=2`).then(b=>URL.createObjectURL(new Blob([b],{type:'image/webp'}))).catch(e=>{delete PIC[id];throw e});
 function sync(){$('sol').hidden=!open;$('play').classList.toggle('on',open);$('show').textContent=open?'답 가리기':'답 보기';$('prev').hidden=open||!S.cur.i;$('next').hidden=open||last();$('no0').hidden=$('ok1').hidden=!open;fit()}
