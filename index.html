@@ -283,7 +283,7 @@ addEventListener('popstate',e=>{const p=e.state?.p;if(p===1&&alive())enter(false
 
 /* 화면에 들어가는 가장 큰 글자 */
 function fit(){if($('play').hidden)return;const q=$('q'),v=$('view'),t=q.firstChild,W=innerWidth,H=innerHeight,wide=W>=1000&&W>H;if(!t)return;
- q.classList.remove('big');const split=open&&wide;q.classList.toggle('v',split||W<760||H>W||(DIM[q.dataset.f]?.[0]||0)>720);
+ q.classList.remove('big');const split=open&&wide;q.classList.toggle('v',split||W<760||H>W||(([a,b])=>a>720&&a>b*1.35)(DIM[q.dataset.f]||[0,1]));
  if(open&&!wide){q.style.minHeight='0';q.style.fontSize=base*S.zoom+'px';q.classList.toggle('big',S.zoom>1);return}
  q.style.minHeight='0';const h=v.clientHeight,cw=q.clientWidth;
  const ok=()=>q.scrollHeight<=h+1&&[t,...t.querySelectorAll('.box p')].every(e=>e.scrollWidth<=e.clientWidth+1);
