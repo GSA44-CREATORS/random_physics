@@ -83,6 +83,8 @@ footer button{height:clamp(56px,7vh,68px);flex:1;max-width:300px;border:1px soli
 @media(min-width:1000px) and (orientation:landscape){
  #play.on #view{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}
  #play.on #q{padding-right:48px;overflow-y:auto}#play.on #sol{border-top:0;border-left:1px solid #000;overflow-y:auto;padding:16px var(--x) 32px 48px}}
+.fig,#q.v .fig{width:calc(var(--w)*1em);max-width:100%}#q:not(.v) .fig{max-width:46%}.fig img{display:block;width:100%;height:auto}
+@media(max-width:759px){#q.v .fig{width:clamp(56vw,calc(var(--w)*1.35em),100%)}}
 </style></head><body>
 <main id="login" hidden><h1>물리 시험 연습</h1><form id="lf"><input id="uid" aria-label="아이디" placeholder="아이디" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required><input id="pw" type="password" aria-label="비밀번호" placeholder="비밀번호" autocomplete="current-password" enterkeyhint="go" required><button>로그인</button><p id="msg" role="alert"></p></form></main>
 <main id="home" hidden><h1>물리 시험 연습</h1><div id="pick"><div id="sel"><button id="wk" aria-haspopup="listbox" aria-expanded="false" aria-controls="list"><span id="wn"></span><svg width="14" height="9" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><div id="list" role="listbox" aria-label="권" hidden></div></div><button id="go">랜덤으로 풀기</button><button id="res" hidden>이어서 풀기</button></div><section id="map" aria-label="문제 목록"></section><div id="tools"><button id="tset" aria-label="랜덤 설정" title="설정"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.100"/><path d="M10.300 3.500h3.400l.5 2.500 1.700 1 2.400-.850 1.700 2.950-1.900 1.650v2.500l1.900 1.650-1.700 2.950-2.400-.850-1.700 1-.5 2.500h-3.400l-.5-2.500-1.700-1-2.400.850L4 14.900l1.900-1.650v-2.500L4 9.100l1.700-2.950 2.400.850 1.700-1z"/></svg></button><button id="tlog" aria-label="푼 기록" title="푼 기록"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.200l3.400 2"/></svg></button><button id="tsave" aria-label="풀이 기록 내보내기" title="내보내기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.500 4H16l4 4v10.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500z"/><path d="M8 4v5h7V4M7.500 20v-6.500h9V20"/></svg></button><button id="tload" aria-label="풀이 기록 불러오기" title="불러오기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.500V4M7.500 8.500L12 4l4.500 4.500M4 15v3.500A1.500 1.500 0 0 0 5.500 20h13a1.500 1.500 0 0 0 1.500-1.500V15"/></svg></button><button id="tdel" aria-label="풀이 기록 모두 삭제" title="모두 삭제"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.500l1 13.500h10l1-13.500M10 10.500v5.500M14 10.500v5.500"/></svg></button><input id="tfile" type="file" accept=".json,application/json" hidden></div></main>
@@ -164,12 +166,6 @@ const tex=t=>window.katex?katex.renderToString(t,{throwOnError:false,macros:{...
 const line=s=>(s.match(/(?:\$[^$]*\$|[^\s$])+/g)||[]).map(w=>`<span${w.length>46?'':' class="nb"'}>`+w.split(/(\$[^$]*\$)/).map(x=>x[0]==='$'?tex(x.slice(1,-1)):esc(x)).join('')+'</span>').join(' ');
 const body=(ls,sol)=>{let o='',box=false;for(const l of ls){if(l[0]==='!'){if(sol)o+=`<img class="sf" data-f="${l.slice(1)}" alt="풀이 그림">`;continue}if(l[0]==='?'){o+=`<p class="fx">${line(l.slice(1))}</p>`;continue}const b=l[0]==='|';if(b&&!box)o+='<div class="box">';if(!b&&box)o+='</div>';box=b;
  o+=b?`<p>${line(l.slice(1))}</p>`:l[0]==='@'?`<p class="d">${line(l.slice(1))}</p>`:`<p${/^\([\da-z]\)/.test(l)?' class="sq"':''}>${line(l)}</p>`}return o+(box?'</div>':'')};
-const tx=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
-const block=(x,n,w,d,h)=>{const u=46,W=w*u,H=h*u,k=d*u*.42,y=128,r2=v=>v>1?'√2':'1';
- return `<path d="M${x} ${y}h${W}v${-H}h${-W}zM${x} ${y-H}l${k} ${-k}h${W}l${-k} ${k}M${x+W+k} ${y-H-k}v${H}l${-k} ${k}"/><path class="ds" d="M${x} ${y}l${k} ${-k}h${W}M${x+k} ${y-k}v${-H}"/>`+tx(x+W/2,y+18,r2(w))+tx(x+W+k/2+5,y-k/2+13,r2(d),'start')+tx(x+W+k+5,y-k-H/2+5,r2(h),'start')+tx(x+(W+k)/2,14,n)};
-const R=Math.SQRT2;
-const FIG={};
-
 const BK={};for(const b of BOOKS)for(const [k] of b.ch)BK[k]=b.name;
 const no=id=>id.replace(/^\D+/,'');
 let w=Math.max(0,WEEKS.findIndex(x=>x.name===S.week));
@@ -218,7 +214,7 @@ const now=()=>S.cur.l[S.cur.i],alive=()=>!!S.cur&&WEEKS.some(x=>x.name===S.cur.w
 const last=()=>S.cur.i>=S.cur.l.length-1&&(S.cur.mode!=='r'||rnd()==='new'&&!fresh(WEEKS[w],S.cur.l).length);
 function draw(){const d=P[now()],f=d.q.find(l=>l[0]==='!')?.slice(1);open=false;
  $('star').setAttribute('aria-pressed',S.star[d.id]>0);$('back').textContent=WEEKS[w].name;$('no').textContent=`${BK[d.ch]} ${no(d.id)}`+(/[ew]/.test(S.cur.mode)?` (${S.cur.i+1}/${S.cur.l.length})`:'');
- $('q').innerHTML=`<div class="txt">${d.q.length?body(d.q):`<p class="d">${d.ch}단원 ${d.id.split('-')[1]}번</p>`}</div>`+(f?`<div class="fig ${f==='blocks'?'w':''}">${FIG[f]}</div>`:'');$('q').dataset.f=f||'';
+ $('q').innerHTML=`<div class="txt">${d.q.length?body(d.q):`<p class="d">${d.ch}단원 ${d.id.split('-')[1]}번</p>`}</div>`+(f?`<div class="fig" style="--w:${(DIM[f][0]*.0258).toFixed(2)}"><img width="${DIM[f][0]}" height="${DIM[f][1]}" alt="문제 그림"></div>`:'');if(f)pic(f).then(u=>{if(now()===d.id)$('q').querySelector('.fig img').src=u}).catch(()=>{});$('q').dataset.f=f||'';
  $('a').innerHTML='';$('sx').innerHTML='';sync();$('view').scrollTop=0;save()}
 const PIC={};const pic=id=>PIC[id]||=openFile(`s/${id}.enc?v=2`).then(b=>URL.createObjectURL(new Blob([b],{type:'image/webp'}))).catch(e=>{delete PIC[id];throw e});
 function sync(){$('sol').hidden=!open;$('play').classList.toggle('on',open);$('show').textContent=open?'답 가리기':'답 보기';$('prev').hidden=open||!S.cur.i;$('next').hidden=open||last();$('no0').hidden=$('ok1').hidden=!open;fit()}
@@ -287,7 +283,7 @@ addEventListener('popstate',e=>{const p=e.state?.p;if(p===1&&alive())enter(false
 
 /* 화면에 들어가는 가장 큰 글자 */
 function fit(){if($('play').hidden)return;const q=$('q'),v=$('view'),t=q.firstChild,W=innerWidth,H=innerHeight,wide=W>=1000&&W>H;if(!t)return;
- q.classList.remove('big');const split=open&&wide;q.classList.toggle('v',split||q.dataset.f==='blocks'||W<760||H>W);
+ q.classList.remove('big');const split=open&&wide;q.classList.toggle('v',split||W<760||H>W||(DIM[q.dataset.f]?.[0]||0)>720);
  if(open&&!wide){q.style.minHeight='0';q.style.fontSize=base*S.zoom+'px';q.classList.toggle('big',S.zoom>1);return}
  q.style.minHeight='0';const h=v.clientHeight,cw=q.clientWidth;
  const ok=()=>q.scrollHeight<=h+1&&[t,...t.querySelectorAll('.box p')].every(e=>e.scrollWidth<=e.clientWidth+1);
