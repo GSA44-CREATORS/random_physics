@@ -148,7 +148,7 @@ async function enter(){let d,k;
  if(d===null){setT(null);show('login');return}
  if(d){k=d.k;ls(KK,k);setT(tok,d.name)}
  key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
- main(JSON.parse(new TextDecoder().decode(await openFile('problems.enc?v=3'))),d)}
+ main(JSON.parse(new TextDecoder().decode(await openFile('problems.enc?v=4'))),d)}
 const fail=()=>{show('login');msg('불러오지 못함. 인터넷 연결을 확인하고 새로고침')};
 $('lf').onsubmit=async e=>{e.preventDefault();const b=$('lf').querySelector('button');b.disabled=true;msg('');
  try{const t=await call('gc_login',{p_name:$('uid').value,p_pw:$('pw').value});if(t){setT(t);$('pw').value='';await enter()}else msg('아이디나 비밀번호가 맞지 않음')}
