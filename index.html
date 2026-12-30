@@ -194,7 +194,7 @@ async function enter(){let d,k;
  if(d){k=d.k;ls(KK,k);setT(tok,d.name)}
  if(V&&!$('vb')){document.body.classList.add('vw');const b=document.createElement('div');b.id='vb';b.textContent=`${me} 기록 보는 중`;document.body.prepend(b);for(const a of $('navl').children)a.href+='#v'}
  key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
- main(JSON.parse(new TextDecoder().decode(await openFile('problems.enc?v=5'))),d)}
+ main(JSON.parse(new TextDecoder().decode(await openFile('problems.enc?v=6'))),d)}
 const fail=()=>{show('login');msg('불러오지 못함. 인터넷 연결을 확인하고 새로고침')};
 /* 회원가입은 신청만. 관리자가 수락하면 로그인됨 */
 let join=false;const JM={name:'아이디는 한글, 영어, 숫자 2~20자',pw:'비밀번호는 4자 이상',dup:'이미 있는 아이디',full:'신청이 너무 많음. 나중에 다시 시도'};
